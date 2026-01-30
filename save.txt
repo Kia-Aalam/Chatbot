@@ -1,0 +1,7 @@
+Start Chatbot 
+hi 
+Hi
+-----
+bye 
+Bye. Have a nice day!
+-----
