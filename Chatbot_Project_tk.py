@@ -23,7 +23,7 @@ def login() :
     login_window.title("Login")
     login_window.geometry("300x200")
     login_window.resizable(0 , 0)
-    #login_window.iconbitmap("")
+    login_window.iconbitmap("login.ico")
     # Create Frame
     login_frame = tk.Frame(login_window , padx = 20 , pady = 20)
     login_frame.pack(expand = True)
@@ -75,7 +75,7 @@ def main_code() :
             save_window.title("Save in Database")
             save_window.geometry("300x200")
             save_window.resizable(0 , 0)
-            #save_window.iconbitmap("")
+            save_window.iconbitmap("database.ico")
             # Create Frame
             save_frame = tk.Frame(save_window , padx = 20 , pady = 20)
             save_frame.pack(expand = True)
@@ -100,7 +100,7 @@ window = tk.Tk()
 window.title("Chatbot")
 window.geometry("300x300")
 window.resizable(0 , 0)
-#window.iconbitmap("")
+window.iconbitmap("chatbot.ico")
 try :
     # load database
     database = load_database()
