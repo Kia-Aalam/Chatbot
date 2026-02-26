@@ -5,3 +5,10 @@ Hi
 bye 
 Bye. Have a nice day!
 -----
+Start Chatbot :
+hi 
+Hi
+-----
+11*2-3 
+19
+-----
