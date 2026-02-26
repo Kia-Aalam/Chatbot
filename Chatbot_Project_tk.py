@@ -66,9 +66,16 @@ def main_code() :
         f_txt.write(f"{insert.get()} \n")
         f_txt.write(database[insert.get()])
         f_txt.write("\n-----\n")
+    # Math Question
+    elif check_math.get() == True :
+        result_label.config(text=f"{eval(insert.get())}")
+        # save in txt file
+        f_txt.write(f"{insert.get()} \n")
+        f_txt.write(str(eval(insert.get())))
+        f_txt.write("\n-----\n")
     else :
         print(messagebox.showerror(title = "Error" , message = "Not find in my Database !"))
-        f_txt.write("Not find in my Database ! \n")
+        f_txt.write("Not find in my Database !")
         if check_flag :
             # Save in Database
             save_window = tk.Tk()
@@ -90,11 +97,11 @@ def main_code() :
                 database[insert.get()] = save_entry.get()
                 print(messagebox.showinfo(title = "Save" , message = "I save in my Database !"))
                 save_database(database)
-                f_txt.write("I save in my Database ! \n")
+                f_txt.write("I save in my Database !")
                 save_window.destroy()
             # Save Button
             save_btn = tk.Button(save_frame , text = "Save" , width = 10 , command = save)
-            save_btn.grid(row = 1 , column = 1 , columnspan = 1 , pady = 10)        
+            save_btn.grid(row = 1 , column = 1 , columnspan = 1 , pady = 10) 
 # Window
 window = tk.Tk()
 window.title("Chatbot")
@@ -116,7 +123,7 @@ frame.pack(expand = True)
 # Start Label
 lbl = tk.Label(frame , text = "Start Chatbot")
 lbl.grid(row = 0 , column = 0 , columnspan = 4 , pady = 10)
-f_txt.write("Start Chatbot \n")
+f_txt.write("Start Chatbot :\n")
 # User Entry
 user_insert = tk.Label(frame , text = "User : ")
 user_insert.grid(row = 1 , column = 0 , columnspan = 1 , pady = 10)
@@ -128,12 +135,16 @@ bot_result.grid(row = 2 , column = 0 , columnspan = 1 , pady = 10)
 result_label = tk.Label(frame, text="", fg="blue")
 result_label.grid(row = 2 , column = 1 , columnspan = 2 , pady = 10)
 # Answer Button
-tk.Button(frame , text="answer", width = 15 , command=main_code).grid(row = 3 , column = 1 , columnspan = 2 , pady = 10)
+tk.Button(frame , text="answer" , width = 15 , command=main_code).grid(row = 3 , column = 1 , columnspan = 2 , pady = 10)
+# Math Checkbutton
+check_math = tk.BooleanVar()
+math_checkbutton = tk.Checkbutton(frame , text = "Math" , variable = check_math)
+math_checkbutton.grid(row = 3 , column = 0 , columnspan = 1 , pady = 10)
+# Close Button
+close_btn = tk.Button(frame , text = "Close" , width = 15 , command = close)
+close_btn.grid(row = 4 , column = 1 , columnspan = 2 , pady = 10)
 # Login Button
 login_btn = tk.Button(frame , text = "Login" , width = 10 , command = login)
-login_btn.grid(row = 3 , column = 0 , columnspan = 1 , pady = 10)
-# Close Button
-close_btn = tk.Button(frame , text = "Close" , width = 10 , command = close)
-close_btn.grid(row = 4 , column = 0 , columnspan = 4 , pady = 10)
+login_btn.grid(row = 4 , column = 0 , columnspan = 1 , pady = 10)
 
 window.mainloop()
